@@ -1,0 +1,63 @@
+name: iOS Build (Unsigned)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Unsigned iOS App
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode version
+        run: sudo xcode-select -s /Applications/Xcode_15.4.app
+
+      - name: Build and Archive (Unsigned)
+        run: |
+          xcodebuild archive \
+            -project FreakLog.xcodeproj \
+            -scheme "FreakLog (Release)" \
+            -archivePath $RUNNER_TEMP/FreakLog.xcarchive \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_ENTITLEMENTS="" \
+            CODE_SIGNING_METHOD=manual
+
+      - name: Export IPA (Unsigned)
+        run: |
+          # Create a temporary ExportOptions.plist for unsigned export
+          cat <<EOF > $RUNNER_TEMP/ExportOptions.plist
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>method</key>
+              <string>development</string>
+              <key>signingStyle</key>
+              <string>manual</string>
+              <key>compileBitcode</key>
+              <false/>
+          </dict>
+          </plist>
+          EOF
+          
+          # Manually package the IPA since xcodebuild -exportArchive often fails without signing
+          mkdir -p $RUNNER_TEMP/Payload
+          cp -R $RUNNER_TEMP/FreakLog.xcarchive/Products/Applications/FreakLog.app $RUNNER_TEMP/Payload/
+          cd $RUNNER_TEMP
+          zip -r FreakLog-Unsigned.ipa Payload
+
+      - name: Upload Unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: FreakLog-Unsigned-IPA
+          path: ${{ runner.temp }}/FreakLog-Unsigned.ipa
