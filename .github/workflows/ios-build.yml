@@ -10,14 +10,11 @@ on:
 jobs:
   build:
     name: Build Unsigned iOS App
-    runs-on: macos-latest
+    runs-on: macos-14
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Select Xcode version
-        run: sudo xcode-select -s /Applications/Xcode_15.4.app
 
       - name: Build and Archive (Unsigned)
         run: |
