@@ -47,9 +47,9 @@ struct PersistenceController {
 
                 if isICloudSyncEnabled {
                     #if DEBUG
-                    let containerIdentifier = "iCloud.woof.freaklog-debug"
+                    let containerIdentifier = "iCloud.app.plantain8530.spring5770"
                     #else
-                    let containerIdentifier = "iCloud.woof.freaklog"
+                    let containerIdentifier = "iCloud.app.plantain8530.spring5770"
                     #endif
 
                     let cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: containerIdentifier)
@@ -136,9 +136,9 @@ struct PersistenceController {
 
         if enabled {
             #if DEBUG
-            let containerIdentifier = "iCloud.woof.freaklog-debug"
+            let containerIdentifier = "iCloud.app.plantain8530.spring5770"
             #else
-            let containerIdentifier = "iCloud.woof.freaklog"
+            let containerIdentifier = "iCloud.app.plantain8530.spring5770"
             #endif
             let cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: containerIdentifier)
             description.cloudKitContainerOptions = cloudKitContainerOptions

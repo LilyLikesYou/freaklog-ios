@@ -3,17 +3,12 @@
 <plist version="1.0">
 <dict>
 	<key>aps-environment</key>
-	<string>development</string>
+	<string>production</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array/>
-	<key>com.apple.developer.icloud-container-identifiers</key>
+	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>iCloud.woof.freaklog</string>
-		<string>iCloud.woof.freaklog-debug</string>
-	</array>
-	<key>com.apple.developer.icloud-services</key>
-	<array>
-		<string>CloudKit</string>
+		<string>group.4ff7166369fe2531.1</string>
 	</array>
 </dict>
 </plist>
